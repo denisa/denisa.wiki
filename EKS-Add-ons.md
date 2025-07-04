@@ -7,4 +7,5 @@ Independently of that, every EKS cluster comes with a basis set of add-ons pre-i
 Use `aws --profile Admin-Alpha001 eks describe-addon-versions` to show all versions of all possible add ons.
 
 --
-[^1][Amazon EKS add-ons](https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html)
+
+[^1]: [Amazon EKS add-ons](https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html)
