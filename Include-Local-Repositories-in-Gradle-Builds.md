@@ -1,4 +1,8 @@
-Create the gradle init script `~/.gradle/init.d/common-library.init.gradle.kts`:
+With the use of multiple dependent repositories, such as when one has a library repository and a few repositories that use the library, it is sometimes convenient to develop feature in the library along with prototype the usage in one of the client repository. Gradle has the concept of a [composite build](https://docs.gradle.org/current/userguide/composite_builds.html) for this use case.
+
+This post explains to turn this feature on and off in a manner that would apply to any set of repositories by taking advantage of [Initialization Scripts](https://docs.gradle.org/current/userguide/init_scripts.html) and Global [Gradle configuration properties](https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties).
+
+Create the gradle init script `~/.gradle/init.d/localDependencies.init.gradle.kts`:
 ```gradle
 gradle.settingsEvaluated {
     val localDependencies = settings.providers.gradleProperty("localDependencies").getOrElse("")
