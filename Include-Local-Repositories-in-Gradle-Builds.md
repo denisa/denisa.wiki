@@ -5,12 +5,14 @@ This post explains to turn this feature on and off in a manner that would apply 
 Create the gradle init script `~/.gradle/init.d/localDependencies.init.gradle.kts`:
 ```gradle
 gradle.settingsEvaluated {
-    val localDependencies = settings.providers.gradleProperty("localDependencies").getOrElse("")
-    if (localDependencies.isBlank()) {
-        println("Build will not include local files. Define 'localDependencies' property to include them.")
-    } else {
-        println("Build will include dependencies from $localDependencies. Undefine 'localDependencies' property to exclude them.")
-        settings.includeBuild(localDependencies)
+    if (settings.gradle.parent == null) {
+        val localDependencies = settings.providers.gradleProperty("localDependencies").getOrElse("")
+        if (localDependencies.isBlank()) {
+            println("Build will not include local files. Define 'localDependencies' property in '~/.gradle/gradle.properties' to include them.")
+        } else {
+            println("Build will include dependencies from $localDependencies. Undefine 'localDependencies' in '~/.gradle/gradle.properties' property to exclude them.")
+            settings.includeBuild(localDependencies)
+        }
     }
 }
 ```
